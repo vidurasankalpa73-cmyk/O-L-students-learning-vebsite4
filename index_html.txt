@@ -1,0 +1,69 @@
+// Scroll to Notes
+function scrollToNotes() {
+    document.getElementById("notes").scrollIntoView();
+}
+
+// Quiz Data
+const quizData = [
+    {
+        question: "What is 5 + 3?",
+        answers: ["6", "8", "10"],
+        correct: 1
+    },
+    {
+        question: "Water chemical formula?",
+        answers: ["H2O", "CO2", "O2"],
+        correct: 0
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = quizData[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+    q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    if(index === quizData[currentQuestion].correct){
+        score++;
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if(currentQuestion < quizData.length){
+        loadQuestion();
+    } else {
+        document.getElementById("score").innerText =
+            "Your Score: " + score + "/" + quizData.length;
+    }
+}
+
+loadQuestion();
+
+// Contact Form Validation
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+    let formMessage = document.getElementById("formMessage");
+
+    if(name === "" || email === "" || message === ""){
+        formMessage.innerText = "Please fill all fields!";
+        formMessage.style.color = "red";
+    } else {
+        formMessage.innerText = "Message sent successfully!";
+        formMessage.style.color = "green";
+    }
+});
